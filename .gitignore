@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.kaggle/
+data/
+work/
+.streamlit/secrets.toml
+models/*.h5
+outputs/*.zip

@@ -1,0 +1,9 @@
+{
+  "accuracy": 0.6476859704385752,
+  "precision_weighted": 0.784739183663455,
+  "recall_weighted": 0.6476859704385752,
+  "f1_weighted": 0.6384165646153162,
+  "samples": 4127,
+  "classes": 15,
+  "split": "deterministic class-stratified 20% validation split"
+}
