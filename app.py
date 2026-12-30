@@ -2,16 +2,17 @@
 from pathlib import Path
 import streamlit as st
 from PIL import Image
-from src.predict import Predictor
+from predict import Predictor
 
 st.set_page_config(page_title="LeafLens | Plant Health", page_icon="🌿", layout="wide")
-ROOT = Path(__file__).parent
-MODEL = ROOT / "models" / "best_model.keras"
-LABELS = ROOT / "models" / "class_names.json"
+ROOT = Path(__file__).resolve().parent
+MODEL = ROOT / "best_model.keras"
+LABELS = ROOT / "class_names.json"
 
 st.markdown("<style>.block-container{max-width:1100px;padding-top:2rem}.hero{padding:1.5rem 2rem;border-radius:18px;background:linear-gradient(120deg,#e8f5e9,#f4fbf5);}</style>", unsafe_allow_html=True)
 st.markdown('<div class="hero"><h1>🌿 LeafLens</h1><p>Plant leaf disease screening, powered by deep learning</p></div>', unsafe_allow_html=True)
 st.write("Upload a clear leaf photo for a preliminary prediction. Results are educational and need expert confirmation.")
+
 @st.cache_resource
 def load_predictor():
     return Predictor(MODEL, LABELS)
@@ -24,7 +25,7 @@ if uploaded:
         st.image(image, caption="Uploaded leaf", use_container_width=True)
     with right:
         if not MODEL.exists() or not LABELS.exists():
-            st.error("A trained model is not installed. Follow README.md to download PlantVillage and train the model, or add a compatible model artifact.")
+            st.error("The model files best_model.keras and class_names.json are missing from the repository root.")
         elif st.button("Analyze leaf", type="primary"):
             try:
                 result = load_predictor().predict(image)
@@ -43,5 +44,6 @@ if uploaded:
                 st.error(f"Prediction failed: {exc}")
 else:
     st.info("For best results, photograph one leaf in focus with even lighting and a simple background.")
+
 with st.expander("About this tool"):
     st.write("The classifier is intended for learning and preliminary screening on PlantVillage-like images. Field photos can differ from the training set. It does not replace diagnosis by an agricultural professional.")
