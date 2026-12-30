@@ -34,7 +34,9 @@ if uploaded:
                 st.info("Status: " + ("Healthy class" if result["is_healthy"] else "Disease class") + " — confirm with a qualified agricultural expert.")
                 st.progress(float(result["confidence"]))
                 st.caption("Top predictions")
-                st.bar_chart(result["top_predictions"], horizontal=True)
+                for prediction, probability in result["top_predictions"].items():
+                    st.write(f"**{prediction}** — {probability:.1%}")
+                    st.progress(float(probability))
                 cam = load_predictor().gradcam(image)
                 if cam is not None:
                     st.image(cam, caption="Grad-CAM: regions influencing this prediction (not a diagnosis)", use_container_width=True)
